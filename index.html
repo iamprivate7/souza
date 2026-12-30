@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lexend:wght@400;500;600&family=Mulish:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="menu-showcase.css" />
+</head>
+<body>
+  <div id="enter-overlay" class="enter-overlay" role="button" tabindex="0" aria-label="Clique para liberar">
+    <span class="enter-text">Clique para liberar</span>
+  </div>
+
+  <div class="bg-details" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <svg class="fixed-guide-line" viewBox="0 0 1000 1000" preserveAspectRatio="none" fill="none">
+      <!-- Right connector: Profile -> ZeroM$ Invite -->
+      <path d="M 605 500 L 890 500 L 890 730" stroke="rgba(255,255,255,0.22)" stroke-width="1" vector-effect="non-scaling-stroke" />
+      <circle cx="605" cy="500" r="2.5" fill="rgba(255,255,255,0.45)" />
+      <circle cx="890" cy="730" r="2.5" fill="rgba(255,255,255,0.45)" />
+
+      <!-- Left connector: Profile -> ImGui Examples -->
+      <path d="M 395 500 L 315 500" stroke="rgba(255,255,255,0.22)" stroke-width="1" vector-effect="non-scaling-stroke" />
+      <circle cx="395" cy="500" r="2.5" fill="rgba(255,255,255,0.45)" />
+      <circle cx="315" cy="500" r="2.5" fill="rgba(255,255,255,0.45)" />
+    </svg>
+  </div>
+
+  <div class="top-right-credit">Developed by Souza</div>
+
+  <div class="stage">
+    <div id="imgui-showcase" class="imgui-showcase" aria-label="Interactive DX11 ImGui Menu" data-label="ImGui Examples"></div>
+
+    <main class="container">
+      <section class="card" aria-label="Profile card">
+        <div class="banner" id="banner"></div>
+
+        <div class="profile-header">
+          <div class="avatar-wrap">
+            <img id="avatar" class="avatar" src="" alt="Avatar" />
+            <img id="avatar-decoration" class="avatar-decoration hidden" src="" alt="" />
+            <span id="status-dot" class="status-dot offline" title="Offline"></span>
+          </div>
+
+          <button id="copy-handle" class="handle-btn" type="button" title="Copy username">
+            <span id="display-name" class="display-name">Loading...</span>
+            <span id="username" class="username">@...</span>
+          </button>
+        </div>
+
+        <p id="custom-status" class="custom-status hidden"></p>
+        <p id="bio" class="bio"></p>
+
+        <div id="activity-card" class="activity-card hidden">
+          <img id="activity-img" class="activity-img hidden" src="" alt="" />
+          <div class="activity-meta">
+            <span id="activity-type" class="activity-type"></span>
+            <span id="activity-name" class="activity-name"></span>
+            <span id="activity-details" class="activity-details"></span>
+          </div>
+        </div>
+
+        <nav id="links" class="links" aria-label="Links"></nav>
+
+        <footer class="card-footer">
+          <span id="view-counter" class="view-counter" title="Profile views">
+            <svg class="view-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span id="view-count">0</span>
+          </span>
+          <button id="music-toggle" class="music-btn hidden" type="button" title="Toggle music">
+            <span id="music-icon" class="music-icon"></span>
+            <span id="music-label">play</span>
+          </button>
+        </footer>
+      </section>
+    </main>
+
+    <aside class="details-inner" aria-label="Discord server invite">
+      <div class="invite-card">
+        <div id="invite-banner" class="invite-banner"></div>
+
+        <div class="invite-body">
+          <div class="invite-icon-wrap">
+            <img id="invite-icon" class="invite-icon" src="" alt="ZeroM$ icon" />
+          </div>
+
+          <div class="invite-header">
+            <h2 id="invite-name" class="invite-name">ZeroM$ #20K🎄</h2>
+            <span class="invite-tag">0M$</span>
+          </div>
+
+          <div class="invite-counts">
+            <span class="invite-count"><span class="dot-online"></span><span id="invite-online">1.850</span> online</span>
+            <span class="invite-count"><span class="dot-members"></span><span id="invite-members">18.892</span> membros</span>
+          </div>
+
+          <p id="invite-desc" class="invite-desc">Melhores cheats gratuitos, Rockstar e muito mais. Além disso, criamos seu cheat aqui. Venha fazer parte do melhor da atualidade!</p>
+
+          <a id="invite-btn" class="invite-btn" href="https://discord.gg/zeroms" target="_blank" rel="noopener noreferrer">
+            Ir para o Servidor
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <audio id="bg-music" loop preload="auto"></audio>
+  <div id="toast" class="toast" role="status" aria-live="polite">copied</div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="menu-showcase.js"></script>
+</body>
+</html>
